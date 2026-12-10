@@ -183,13 +183,20 @@ function /ai() {
   local prompt="$*"
 
   if [[ -z "$prompt" ]]; then
-    echo "uso: ai <lo-que-queres-hacer>"
+    echo "Uso: ai <lo-que-queres-hacer>"
     return 1
   fi
 
-  llm prompt -m gemini-flash-latest --no-stream \
-    -s "Convertí la intención del usuario en UN (1) comando de shell para debian + bash.
-Devolvé únicamente el comando, sin backticks, sin markdown, sin explicación.
-Si la intención es ambigua o peligrosa, devolvé un comando inofensivo que muestre ayuda (por ejemplo: 'echo ...')." \
+  llm prompt -m gemini-flash-lite-latest \
+    -s "Sos un traductor estricto de lenguaje natural a comandos de Bash para Debian. 
+Devolvé UNICAMENTE el comando ejecutable. 
+Prohibido usar markdown, prohibido usar backticks (\`\`\`), prohibido dar explicaciones. 
+Si el pedido es ambiguo o peligroso, respondé con: echo 'Comando no seguro o ambiguo'" \
     "$prompt" | tr -d '\r'
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/inaqui/.local/bin:$PATH"
+
+. "$HOME/.local/bin/env"

@@ -6,6 +6,9 @@ local options = {
     astro = { "prettier" },
     css = { "prettier" },
     html = { "prettier" },
+    terraform = { "terraform_fmt" },
+    tf = { "terraform_fmt" },
+    python = { "ruff" },
   },
   formatters = {
     sql_formatter = {
