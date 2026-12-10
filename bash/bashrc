@@ -2,6 +2,11 @@
 # Regla: todo lo opcional va guardado (command -v / -d / -f), asi no rompe donde falte.
 # Lo propio de cada maquina (secretos, endpoints, rutas) va en ~/.config/dotfiles/local.sh
 
+# ~/.shell-env (opcional, no versionado) va PRIMERO, antes del chequeo de shell interactiva:
+# asi tambien lo reciben los comandos no interactivos (`ssh vm comando`, scripts, rsync).
+# Es donde las VMs agregan al PATH lo de nix, micromamba o ~/bin.
+[ -f "$HOME/.shell-env" ] && . "$HOME/.shell-env"
+
 case $- in
   *i*) ;;
     *) return;;
@@ -34,11 +39,6 @@ PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # --- PATH comun ---
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
-
-# --- Entorno propio de la maquina: ~/.shell-env (no versionado) ---
-# Convencion de las VMs: aca se agrega al PATH lo que provee nix, micromamba, ~/bin, etc.
-# Se carga ANTES de detectar herramientas, para que fzf/nvim/starship de ahi se encuentren.
-[ -f "$HOME/.shell-env" ] && . "$HOME/.shell-env"
 
 # --- Especifico del sistema operativo (PATH, completion, ls, etc.) ---
 [ -f "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh" ] && . "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh"

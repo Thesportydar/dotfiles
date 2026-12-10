@@ -49,7 +49,7 @@ Secretos, endpoints y rutas absolutas **no se versionan**. Van en
 
 ## Entorno propio de cada maquina
 
-- `~/.shell-env` (opcional, no versionado): se carga al principio del bashrc, antes de detectar
+- `~/.shell-env` (opcional, no versionado): se carga al principio del bashrc, incluso en shells no interactivas (`ssh vm comando`), antes de detectar
   herramientas. Pensado para el PATH de nix, micromamba o `~/bin` (es lo que usan las VMs).
 - `~/.config/dotfiles/local.sh`: alias, variables, init de micromamba, secretos.
 - `~/.config/dotfiles/snippets.local.txt`: snippets privados (VPN, FTP, hosts).
