@@ -1,0 +1,22 @@
+# Venv general de uso diario (~/.venvs/main). Solo lo que uso fuera de un proyecto.
+#
+# Crear:
+#   uv venv ~/.venvs/main --python 3.13
+#   uv pip install --python ~/.venvs/main/bin/python -r ~/mac-dotfiles/python/requirements.txt
+#
+# Fuera a propósito (viven en cada proyecto o se instalan donde se usan):
+#   - Jupyter / notebook / ipykernel
+#   - CLIs: pytest, uvicorn, deepeval, fastapi (por proyecto);
+#     pre-commit, ruff (ya están con `uv tool install`)
+#   - langchain-*, langgraph-*, ag-ui-langgraph, bedrock-agentcore (fintwit-rag)
+#   - folium, geopy (salesman)
+#   - dotenv, playwright-stealth, qdrant (por proyecto)
+
+# Datos
+pandas==3.0.6
+pyarrow==25.0.1
+openpyxl==3.1.5
+scipy==1.18.1
+
+# AWS
+boto3==1.43.81

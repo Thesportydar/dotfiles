@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "onedark",
+	theme = vim.env.NVIM_THEME or "tokyonight",
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },

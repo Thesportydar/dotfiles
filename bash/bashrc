@@ -1,0 +1,88 @@
+# ~/.bashrc — compartido entre macOS, Debian y VMs.
+# Regla: todo lo opcional va guardado (command -v / -d / -f), asi no rompe donde falte.
+# Lo propio de cada maquina (secretos, endpoints, rutas) va en ~/.config/dotfiles/local.sh
+
+case $- in
+  *i*) ;;
+    *) return;;
+esac
+
+# --- Ubicar el repo siguiendo symlinks (portable: no depende de readlink -f) ---
+_src="${BASH_SOURCE[0]}"
+while [ -L "$_src" ]; do
+  _d="$(cd -P "$(dirname "$_src")" && pwd)"
+  _src="$(readlink "$_src")"
+  case $_src in /*) ;; *) _src="$_d/$_src" ;; esac
+done
+DOTFILES_DIR="$(cd -P "$(dirname "$_src")/.." && pwd)"
+export DOTFILES_DIR
+unset _src _d
+
+case "$(uname -s)" in
+  Darwin) DOTFILES_OS=macos ;;
+  Linux)  DOTFILES_OS=linux ;;
+  *)      DOTFILES_OS=other ;;
+esac
+export DOTFILES_OS
+
+# --- Historial ---
+HISTCONTROL=ignoredups:erasedups
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend checkwinsize
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# --- PATH comun ---
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# --- Especifico del sistema operativo (PATH, completion, ls, etc.) ---
+[ -f "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh" ] && . "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh"
+
+# --- Prompt: starship si esta; si no, uno simple con color ---
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init bash)"
+else
+  PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+fi
+
+# --- Tab como menu de completado ---
+bind 'set show-all-if-ambiguous on'
+bind 'TAB:menu-complete'
+bind '"\e[Z":menu-complete-backward'
+
+# --- fzf (soporta fzf nuevo y el instalado por git) ---
+if command -v fzf >/dev/null 2>&1; then
+  if fzf --bash >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
+  elif [ -f ~/.fzf.bash ]; then
+    . ~/.fzf.bash
+  fi
+fi
+
+# --- Herramientas de desarrollo (cada una solo si existe) ---
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+if [ -d "$HOME/.bun" ]; then
+  export BUN_INSTALL="$HOME/.bun"
+  export PATH="$BUN_INSTALL/bin:$PATH"
+fi
+
+if [ -n "${PNPM_HOME:-}" ]; then
+  case ":$PATH:" in *":$PNPM_HOME:"*) ;; *) export PATH="$PNPM_HOME:$PATH" ;; esac
+fi
+
+command -v terraform >/dev/null 2>&1 && complete -C "$(command -v terraform)" terraform
+
+# --- Alias y funciones compartidos ---
+[ -f "$DOTFILES_DIR/bash/aliases.sh" ]   && . "$DOTFILES_DIR/bash/aliases.sh"
+[ -f "$DOTFILES_DIR/bash/functions.sh" ] && . "$DOTFILES_DIR/bash/functions.sh"
+
+# --- Propio de esta maquina (no versionado) ---
+[ -f ~/.config/dotfiles/local.sh ] && . ~/.config/dotfiles/local.sh
+
+# --- Resumen del sistema solo en la terminal raiz (no dentro de tmux) ---
+if [ -z "${TMUX:-}" ] && command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi

@@ -1,0 +1,13 @@
+# ~/.bash_profile — solo se enlaza en macOS (Terminal/kitty abren shells de login).
+# En Linux, ~/.profile ya carga ~/.bashrc, asi que no hace falta.
+
+# Evitar doble carga
+if [[ -n "$BASH_PROFILE_ALREADY_RUN" ]]; then
+  return
+fi
+export BASH_PROFILE_ALREADY_RUN=1
+
+# Compatibilidad de colores; se fija una sola vez, al iniciar sesion
+export TERM="xterm-256color"
+
+[ -f ~/.bashrc ] && . ~/.bashrc

@@ -1,0 +1,9 @@
+# Copiado por install.sh a ~/.config/dotfiles/local.sh (NO se versiona).
+# Aca va todo lo propio de ESTA maquina: secretos, endpoints, rutas absolutas.
+# Ejemplos (descomentar y ajustar):
+
+# export BW_USER='tu-mail@ejemplo.com'                       # usuario de Bitwarden
+# alias awsm='aws --endpoint-url=http://TU-HOST:9000 --profile minio'
+# alias grsync='rsync --rsync-path="/ruta/en/el/servidor/rsync"'
+# export AI_MODEL=otro-modelo                                # modelo para /ai
+# Snippets privados (VPN, FTP, hosts): ~/.config/dotfiles/snippets.local.txt, formato "nombre | comando"

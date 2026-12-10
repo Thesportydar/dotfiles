@@ -1,0 +1,6 @@
+# kitty en Linux
+linux_display_server x11
+font_size 12.0
+shell_integration no-cursor
+editor nvim
+shell tmux

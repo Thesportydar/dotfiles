@@ -23,24 +23,14 @@ end, { desc = "terminal vertical" })
 
 -- tmux nav
 local function navigate(direction, tmux_direction)
-  print("navigate:", direction, tmux_direction)
-
   local before = vim.api.nvim_get_current_win()
 
   vim.cmd("wincmd " .. direction)
 
   local after = vim.api.nvim_get_current_win()
 
-  print("windows:", before, after)
-
   if before == after then
-    print("LLAMANDO A TMUX")
-
-    vim.fn.system({
-      "tmux",
-      "select-pane",
-      "-" .. tmux_direction,
-    })
+    vim.fn.system("tmux select-pane -" .. tmux_direction)
   end
 end
 
