@@ -1,4 +1,5 @@
 # Copiado por install.sh a ~/.config/dotfiles/local.sh (NO se versiona).
+# Antes que esto se carga ~/.shell-env (PATH de nix, micromamba, ~/bin) si existe.
 # Aca va todo lo propio de ESTA maquina: secretos, endpoints, rutas absolutas.
 # Ejemplos (descomentar y ajustar):
 

@@ -35,6 +35,11 @@ PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 # --- PATH comun ---
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
 
+# --- Entorno propio de la maquina: ~/.shell-env (no versionado) ---
+# Convencion de las VMs: aca se agrega al PATH lo que provee nix, micromamba, ~/bin, etc.
+# Se carga ANTES de detectar herramientas, para que fzf/nvim/starship de ahi se encuentren.
+[ -f "$HOME/.shell-env" ] && . "$HOME/.shell-env"
+
 # --- Especifico del sistema operativo (PATH, completion, ls, etc.) ---
 [ -f "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh" ] && . "$DOTFILES_DIR/bash/os/$DOTFILES_OS.sh"
 

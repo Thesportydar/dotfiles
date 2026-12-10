@@ -47,6 +47,13 @@ Secretos, endpoints y rutas absolutas **no se versionan**. Van en
 `~/.config/dotfiles/local.sh`, que el instalador crea la primera vez a partir de
 `local/local.sh.example` y nunca vuelve a tocar.
 
+## Entorno propio de cada maquina
+
+- `~/.shell-env` (opcional, no versionado): se carga al principio del bashrc, antes de detectar
+  herramientas. Pensado para el PATH de nix, micromamba o `~/bin` (es lo que usan las VMs).
+- `~/.config/dotfiles/local.sh`: alias, variables, init de micromamba, secretos.
+- `~/.config/dotfiles/snippets.local.txt`: snippets privados (VPN, FTP, hosts).
+
 ## Convenciones
 
 - Todo lo opcional en bash se guarda con `command -v`, `-d` o `-f`: si falta la herramienta, se saltea sin error.
